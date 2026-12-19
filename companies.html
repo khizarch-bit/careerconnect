@@ -1,296 +1,193 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Top Companies - CareerConnect</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Companies | CareerConnect</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f8fc;color:#26364a}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 12px #0001}
+.logo{font-size:27px;font-weight:bold;color:#102b50}
+.logo span{color:#3985df}
+nav a{color:#26364a;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+nav a:hover,.active{color:#3985df}
+.hero{min-height:340px;background:linear-gradient(90deg,#102b50ed,#102b5060),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85");background-size:cover;background-position:center;display:flex;align-items:center;padding:60px 8%;color:white}
+.hero h1{font-size:45px;margin-bottom:15px}
+.hero p{max-width:570px;line-height:1.8;color:#e2ebf8}
+.container{max-width:1200px;margin:60px auto;padding:0 20px}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{color:#102b50;font-size:31px;margin-bottom:12px}
+.heading p{color:#718096;line-height:1.7}
+.search{max-width:650px;margin:0 auto 40px;display:flex;gap:10px}
+.search input{flex:1;min-width:0;padding:15px;border:1px solid #dce5ef;border-radius:8px;outline:none}
+.search button{background:#3985df;color:white;border:0;padding:14px 23px;border-radius:8px;cursor:pointer;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.company{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 22px #102b5010;transition:.3s}
+.company:hover{transform:translateY(-5px);box-shadow:0 12px 28px #102b5020}
+.company img{width:100%;height:175px;object-fit:cover;display:block}
+.details{padding:22px}
+.logo-box{width:55px;height:55px;border-radius:12px;background:#eaf2fc;color:#102b50;font-weight:bold;font-size:20px;display:grid;place-items:center;margin-top:-48px;position:relative;border:4px solid white}
+.details h3{color:#102b50;font-size:20px;margin:15px 0 8px}
+.category{color:#3985df;font-size:13px;font-weight:bold}
+.details p{color:#718096;font-size:14px;line-height:1.7;margin:12px 0}
+.meta{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #edf1f6;padding-top:14px;font-size:12px;color:#64748b}
+.btn{display:inline-block;background:#3985df;color:white;text-decoration:none;padding:11px 17px;border-radius:7px;font-size:13px;font-weight:bold;margin-top:18px}
+.btn:hover{background:#102b50}
+.empty{text-align:center;color:#718096;padding:35px;display:none;grid-column:1/-1}
+.banner{margin-top:55px;background:#102b50;color:white;padding:45px 25px;text-align:center;border-radius:15px}
+.banner h2{margin-bottom:12px}
+.banner p{color:#d5e2f2;line-height:1.7}
+.banner a{display:inline-block;margin-top:20px;background:#3985df;color:white;text-decoration:none;padding:13px 23px;border-radius:8px;font-weight:bold}
+footer{background:#0c203b;color:white;text-align:center;padding:35px 7%;line-height:1.9;margin-top:65px}
+footer p{color:#c5d2e2;font-size:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{justify-content:center}nav{text-align:center;line-height:2.5}nav a{margin:0 6px}.hero h1{font-size:35px}.grid{grid-template-columns:1fr}.search{flex-direction:column}}
+</style>
 </head>
+<body>
 
-<body bgcolor="#0B1220" text="white" link="#F5C542" vlink="#F5C542" alink="white">
+<header>
+<div class="logo">Career<span>Connect.</span></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="findjob.html">Find Jobs</a>
+<a href="jobdetails.html">Job Details</a>
+<a href="companies.html" class="active">Companies</a>
+<a href="postjob.html">Post a Job</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
 
-<!-- HEADER -->
-<table width="100%" bgcolor="#111D32" cellpadding="18">
-<tr>
-    <td width="30%">
-        <font color="#F5C542" size="6"><b>CareerConnect</b></font>
-        <br>
-        <font color="white" size="2">Your Career, Your Future</font>
-    </td>
-    <td align="right">
-        <font size="3">
-        <a href="index.html">Home</a> &nbsp;&nbsp;
-        <a href="jobs.html">Find Jobs</a> &nbsp;&nbsp;
-        <a href="jobdetails.html">Job Details</a> &nbsp;&nbsp;
-        <a href="companies.html">Companies</a> &nbsp;&nbsp;
-        <a href="postjob.html">Post a Job</a> &nbsp;&nbsp;
-        <a href="contact.html">Contact</a> &nbsp;&nbsp;
-        <a href="login.html">Login</a>
-        </font>
-    </td>
-</tr>
-</table>
+<section class="hero">
+<div>
+<h1>Explore Top Companies</h1>
+<p>Discover organizations, explore different industries and find career opportunities that match your interests.</p>
+</div>
+</section>
 
-<br><br>
+<main class="container">
 
-<!-- HERO SECTION -->
-<center>
-    <font color="#F5C542" size="3"><b>OUR EMPLOYER NETWORK</b></font>
-    <h1><font color="white" size="7">Discover Top Companies</font></h1>
-    <font color="#B8C5D9" size="4">
-        Explore leading organizations and find the right workplace<br>
-        to build your professional future.
-    </font>
-</center>
+<div class="heading">
+<h2>Discover Companies</h2>
+<p>Explore these sample company profiles and their industries.</p>
+</div>
 
-<br><br>
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search company or industry...">
+<button onclick="searchCompanies()">Search Companies</button>
+</div>
 
-<!-- SEARCH -->
-<table width="85%" align="center" bgcolor="#17243A" cellpadding="18">
-<tr>
-<td>
-    <form action="companies.html" method="get">
-        <center>
-        <font color="#F5C542" size="4"><b>Find Your Ideal Company</b></font>
-        <br><br>
-        <input type="text" name="company" size="35" placeholder="Search company name">
-        &nbsp;&nbsp;
-        <select name="industry">
-            <option>Select Industry</option>
-            <option>Information Technology</option>
-            <option>Marketing</option>
-            <option>Education</option>
-            <option>Finance</option>
-            <option>Design</option>
-        </select>
-        &nbsp;&nbsp;
-        <input type="submit" value="Search Companies">
-        </center>
-    </form>
-</td>
-</tr>
-</table>
+<div class="grid" id="companyGrid">
 
-<br><br>
+<div class="company" data-name="techvision technology software">
+<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=85" alt="Technology office">
+<div class="details">
+<div class="logo-box">TV</div>
+<h3>TechVision Solutions</h3>
+<span class="category">INFORMATION TECHNOLOGY</span>
+<p>A sample technology company focused on software development and digital solutions.</p>
+<div class="meta"><span>📍 Islamabad</span><span>💻 Technology</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<!-- STATISTICS -->
-<table width="85%" align="center" bgcolor="#111D32" cellpadding="25">
-<tr align="center">
-    <td>
-        <font color="#F5C542" size="6"><b>50+</b></font>
-        <br><font color="#B8C5D9">Listed Companies</font>
-    </td>
-    <td>
-        <font color="#F5C542" size="6"><b>200+</b></font>
-        <br><font color="#B8C5D9">Job Opportunities</font>
-    </td>
-    <td>
-        <font color="#F5C542" size="6"><b>10+</b></font>
-        <br><font color="#B8C5D9">Industries</font>
-    </td>
-    <td>
-        <font color="#F5C542" size="6"><b>1000+</b></font>
-        <br><font color="#B8C5D9">Job Seekers</font>
-    </td>
-</tr>
-</table>
+<div class="company" data-name="creative studio design media">
+<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=85" alt="Creative office">
+<div class="details">
+<div class="logo-box">CS</div>
+<h3>Creative Studio</h3>
+<span class="category">DESIGN & MEDIA</span>
+<p>A sample creative organization working in graphic design, branding and digital media.</p>
+<div class="meta"><span>📍 Lahore</span><span>🎨 Creative</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<br><br>
+<div class="company" data-name="global finance banking">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=85" alt="Corporate building">
+<div class="details">
+<div class="logo-box">GF</div>
+<h3>Global Finance</h3>
+<span class="category">FINANCE & BANKING</span>
+<p>A sample financial organization offering a demonstration of corporate career opportunities.</p>
+<div class="meta"><span>📍 Karachi</span><span>💼 Finance</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<!-- FEATURED COMPANIES -->
-<center>
-    <font color="#F5C542" size="3"><b>EXPLORE EMPLOYERS</b></font>
-    <h1><font color="white">Featured Companies</font></h1>
-    <font color="#B8C5D9" size="3">
-        Explore different organizations and discover career opportunities.
-    </font>
-</center>
+<div class="company" data-name="nextgen education learning">
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=85" alt="Education campus">
+<div class="details">
+<div class="logo-box">NG</div>
+<h3>NextGen Education</h3>
+<span class="category">EDUCATION</span>
+<p>A sample education organization focused on learning, training and academic services.</p>
+<div class="meta"><span>📍 Rawalpindi</span><span>📚 Education</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<br>
+<div class="company" data-name="digital marketing advertising">
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85" alt="Marketing team">
+<div class="details">
+<div class="logo-box">DM</div>
+<h3>Digital Marketing Hub</h3>
+<span class="category">MARKETING</span>
+<p>A sample marketing agency focused on online campaigns, content and brand promotion.</p>
+<div class="meta"><span>📍 Islamabad</span><span>📢 Marketing</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<table width="90%" align="center" cellpadding="12">
+<div class="company" data-name="innovate engineering construction">
+<img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=85" alt="Modern building">
+<div class="details">
+<div class="logo-box">IE</div>
+<h3>Innovate Engineering</h3>
+<span class="category">ENGINEERING</span>
+<p>A sample engineering company demonstrating opportunities in technical fields.</p>
+<div class="meta"><span>📍 Faisalabad</span><span>🏢 Engineering</span></div>
+<a class="btn" href="findjob.html">View Jobs →</a>
+</div>
+</div>
 
-<tr>
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>T</b></font>
-    <h2>TechVision Solutions</h2>
-    <font color="#F5C542">Information Technology</font>
-    <hr color="#40506A">
-    <p>Technology company focused on software development, web solutions and digital innovation.</p>
-    <p><b>Location:</b> Islamabad, Pakistan</p>
-    <p><b>Open Positions:</b> 12</p>
-    <p><b>Popular Jobs:</b> Web Developer, Software Engineer</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
+<div class="empty" id="empty">No companies found. Try another search.</div>
+</div>
 
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>D</b></font>
-    <h2>Digital Growth Agency</h2>
-    <font color="#F5C542">Digital Marketing</font>
-    <hr color="#40506A">
-    <p>A digital marketing organization offering online branding, advertising and social media services.</p>
-    <p><b>Location:</b> Rawalpindi, Pakistan</p>
-    <p><b>Open Positions:</b> 8</p>
-    <p><b>Popular Jobs:</b> Marketing Assistant, SEO Executive</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
+<section class="banner">
+<h2>Are You an Employer?</h2>
+<p>Showcase your organization and explore our job posting demonstration.</p>
+<a href="postjob.html">Post a Job →</a>
+</section>
 
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>F</b></font>
-    <h2>Future Systems</h2>
-    <font color="#F5C542">IT Services</font>
-    <hr color="#40506A">
-    <p>An IT services organization providing technical support, networking and computer solutions.</p>
-    <p><b>Location:</b> Lahore, Pakistan</p>
-    <p><b>Open Positions:</b> 10</p>
-    <p><b>Popular Jobs:</b> IT Support, Network Technician</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
-</tr>
+</main>
 
-<tr>
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>C</b></font>
-    <h2>Creative Design Studio</h2>
-    <font color="#F5C542">Creative Industry</font>
-    <hr color="#40506A">
-    <p>Creative team working on graphic design, branding, visual communication and digital content.</p>
-    <p><b>Location:</b> Islamabad, Pakistan</p>
-    <p><b>Open Positions:</b> 6</p>
-    <p><b>Popular Jobs:</b> Graphic Designer, UI Designer</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
+<footer>
+<p><strong>CareerConnect.</strong></p>
+<p>Connecting Talent With Opportunity</p>
+<p>© 2026 CareerConnect. All Rights Reserved.</p>
+</footer>
 
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>G</b></font>
-    <h2>Global Business Group</h2>
-    <font color="#F5C542">Business & Finance</font>
-    <hr color="#40506A">
-    <p>A business organization providing professional financial, administrative and business services.</p>
-    <p><b>Location:</b> Karachi, Pakistan</p>
-    <p><b>Open Positions:</b> 9</p>
-    <p><b>Popular Jobs:</b> Account Assistant, Data Entry</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
+<script>
+function searchCompanies(){
+const query=document.getElementById("searchInput").value.toLowerCase().trim();
+const cards=document.querySelectorAll(".company");
+let count=0;
 
-<td width="33%" valign="top">
-<table width="100%" bgcolor="#17243A" cellpadding="18">
-<tr><td align="center">
-    <font color="#F5C542" size="7"><b>E</b></font>
-    <h2>EduCare Institute</h2>
-    <font color="#F5C542">Education</font>
-    <hr color="#40506A">
-    <p>An educational organization supporting learning, training and professional development.</p>
-    <p><b>Location:</b> Rawalpindi, Pakistan</p>
-    <p><b>Open Positions:</b> 7</p>
-    <p><b>Popular Jobs:</b> Teaching Assistant, Office Assistant</p>
-    <a href="jobs.html">Explore Jobs</a>
-</td></tr>
-</table>
-</td>
-</tr>
-</table>
+cards.forEach(card=>{
+const name=card.getAttribute("data-name");
+const match=name.includes(query);
+card.style.display=match?"block":"none";
+if(match)count++;
+});
 
-<br><br>
+document.getElementById("empty").style.display=count===0?"block":"none";
+}
 
-<!-- INDUSTRIES -->
-<center>
-    <font color="#F5C542" size="3"><b>CAREER FIELDS</b></font>
-    <h1>Explore Industries</h1>
-</center>
-
-<table width="85%" align="center" bgcolor="#17243A" cellpadding="20">
-<tr align="center">
-    <td><font color="#F5C542" size="5">Technology</font><br>Software & IT</td>
-    <td><font color="#F5C542" size="5">Marketing</font><br>Digital & Advertising</td>
-    <td><font color="#F5C542" size="5">Finance</font><br>Accounts & Business</td>
-</tr>
-<tr align="center">
-    <td><font color="#F5C542" size="5">Education</font><br>Teaching & Training</td>
-    <td><font color="#F5C542" size="5">Design</font><br>Creative & Graphics</td>
-    <td><font color="#F5C542" size="5">Customer Service</font><br>Support & Communication</td>
-</tr>
-</table>
-
-<br><br>
-
-<!-- EMPLOYER CTA -->
-<table width="85%" align="center" bgcolor="#17243A" cellpadding="30">
-<tr>
-<td align="center">
-    <font color="#F5C542" size="3"><b>FOR EMPLOYERS</b></font>
-    <h1>Build Your Team With CareerConnect</h1>
-    <font color="#B8C5D9" size="4">
-        Connect with talented candidates and share your job opportunities.
-    </font>
-    <br><br>
-    <a href="postjob.html"><b>Post a Job</b></a>
-    &nbsp;&nbsp;&nbsp;
-    <a href="contact.html"><b>Contact Us</b></a>
-</td>
-</tr>
-</table>
-
-<br><br>
-
-<!-- FOOTER -->
-<table width="100%" bgcolor="#111D32" cellpadding="25">
-<tr>
-<td width="35%" valign="top">
-    <font color="#F5C542" size="5"><b>CareerConnect</b></font>
-    <p>Your trusted platform to explore job opportunities and connect with employers.</p>
-</td>
-
-<td width="20%" valign="top">
-    <font color="#F5C542" size="4"><b>Quick Links</b></font>
-    <p><a href="index.html">Home</a></p>
-    <p><a href="jobs.html">Find Jobs</a></p>
-    <p><a href="companies.html">Companies</a></p>
-</td>
-
-<td width="20%" valign="top">
-    <font color="#F5C542" size="4"><b>For Employers</b></font>
-    <p><a href="postjob.html">Post a Job</a></p>
-    <p><a href="login.html">Login</a></p>
-    <p><a href="contact.html">Contact</a></p>
-</td>
-
-<td width="25%" valign="top">
-    <font color="#F5C542" size="4"><b>Project Information</b></font>
-    <p>ITC Lab Project</p>
-    <p>Software Engineering</p>
-    <p>SZABIST Islamabad</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="4" align="center">
-    <hr color="#40506A">
-    <font color="#B8C5D9" size="2">
-    © 2026 CareerConnect. All Rights Reserved.
-    <br><br>
-    Developed by Khizar ul Islam | Registration No: 2680203 | Section 1B
-    </font>
-</td>
-</tr>
-</table>
+document.getElementById("searchInput").addEventListener("input",searchCompanies);
+</script>
 
 </body>
 </html>

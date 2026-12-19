@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Jobs | CareerConnect</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f8fc;color:#26364a}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 2px 12px #0001}
+.logo{font-size:27px;font-weight:bold;color:#102b50}
+.logo span{color:#3985df}
+nav a{text-decoration:none;color:#26364a;margin-left:15px;font-size:14px;font-weight:bold}
+nav a:hover,.active{color:#3985df}
+.hero{background:linear-gradient(90deg,#102b50eF,#102b5070),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85");background-size:cover;background-position:center;padding:75px 8%;color:white}
+.hero h1{font-size:43px;margin-bottom:15px}
+.hero p{color:#e2ebf8;line-height:1.8;max-width:600px}
+.container{max-width:1200px;margin:55px auto;padding:0 20px}
+.searchbox{background:white;padding:25px;border-radius:13px;box-shadow:0 6px 25px #102b5010;margin-top:-20px;position:relative}
+.searchrow{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px}
+input,select{width:100%;padding:14px;border:1px solid #dce5ef;border-radius:8px;outline:none;background:#fbfdff}
+input:focus,select:focus{border-color:#3985df}
+button{border:0;background:#3985df;color:white;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#102b50}
+.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin:45px 0 25px}
+.section-head h2{font-size:28px;color:#102b50}
+.section-head p{color:#718096;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters select{width:auto;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.job{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #102b5010;transition:.3s}
+.job:hover{transform:translateY(-5px);box-shadow:0 12px 25px #102b5020}
+.job img{width:100%;height:175px;object-fit:cover;display:block}
+.content{padding:22px}
+.company{color:#3985df;font-size:13px;font-weight:bold}
+.content h3{color:#102b50;font-size:20px;margin:10px 0}
+.desc{color:#718096;font-size:14px;line-height:1.6;margin:10px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.tag{background:#eaf2fc;color:#2868ae;padding:7px 10px;border-radius:6px;font-size:12px}
+.salary{color:#102b50;font-weight:bold;margin:15px 0}
+.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf1f6;padding-top:15px}
+.location{font-size:12px;color:#718096}
+.apply{text-decoration:none;background:#3985df;color:white;padding:10px 14px;border-radius:7px;font-size:13px;font-weight:bold}
+.apply:hover{background:#102b50}
+.empty{display:none;text-align:center;padding:40px;color:#718096;grid-column:1/-1}
+.cta{margin-top:55px;padding:40px 25px;background:#102b50;color:white;text-align:center;border-radius:15px}
+.cta h2{margin-bottom:12px}
+.cta p{color:#d5e2f2;line-height:1.7}
+.cta a{display:inline-block;margin-top:20px;padding:13px 22px;background:#3985df;color:white;text-decoration:none;border-radius:8px;font-weight:bold}
+footer{background:#0c203b;color:white;text-align:center;padding:35px 7%;line-height:1.9;margin-top:65px}
+footer p{color:#c5d2e2;font-size:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.searchrow{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{justify-content:center}nav{text-align:center;line-height:2.5}nav a{margin:0 6px}.hero h1{font-size:34px}.grid{grid-template-columns:1fr}.searchrow{grid-template-columns:1fr}.filters select{width:100%}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Career<span>Connect.</span></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="findjob.html" class="active">Find Jobs</a>
+<a href="jobdetails.html">Job Details</a>
+<a href="companies.html">Companies</a>
+<a href="postjob.html">Post a Job</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Find Your Dream Job</h1>
+<p>Explore career opportunities, discover professional companies and take the next step toward your future.</p>
+</section>
+
+<main class="container">
+
+<div class="searchbox">
+<div class="searchrow">
+<input type="text" id="keyword" placeholder="Job title or keyword...">
+<input type="text" id="location" placeholder="Enter location...">
+<select id="category">
+<option value="">All Categories</option>
+<option value="technology">Technology</option>
+<option value="design">Design</option>
+<option value="marketing">Marketing</option>
+<option value="finance">Finance</option>
+<option value="education">Education</option>
+</select>
+<button onclick="filterJobs()">Search Jobs</button>
+</div>
+</div>
+
+<div class="section-head">
+<div>
+<h2>Latest Job Opportunities</h2>
+<p>Explore our featured sample job listings.</p>
+</div>
+<select id="sort" onchange="filterJobs()" style="width:auto">
+<option value="default">Sort: Default</option>
+<option value="az">Title: A to Z</option>
+<option value="za">Title: Z to A</option>
+</select>
+</div>
+
+<div class="filters">
+<select id="type" onchange="filterJobs()">
+<option value="">All Job Types</option>
+<option value="full-time">Full Time</option>
+<option value="part-time">Part Time</option>
+<option value="internship">Internship</option>
+</select>
+<select id="mode" onchange="filterJobs()">
+<option value="">All Work Modes</option>
+<option value="onsite">On-site</option>
+<option value="remote">Remote</option>
+<option value="hybrid">Hybrid</option>
+</select>
+<button onclick="resetFilters()">Reset Filters</button>
+</div>
+
+<div class="grid" id="jobGrid">
+
+<div class="job" data-title="frontend developer" data-location="islamabad" data-category="technology" data-type="full-time" data-mode="hybrid">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85" alt="Developer workspace">
+<div class="content">
+<span class="company">TECHVISION SOLUTIONS</span>
+<h3>Frontend Developer</h3>
+<p class="desc">Work on modern websites and user-friendly web interfaces.</p>
+<div class="tags"><span class="tag">Full Time</span><span class="tag">Hybrid</span><span class="tag">Technology</span></div>
+<div class="salary">PKR 60,000 – 90,000 / month</div>
+<div class="bottom"><span class="location">📍 Islamabad</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="job" data-title="graphic designer" data-location="lahore" data-category="design" data-type="full-time" data-mode="onsite">
+<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=85" alt="Graphic design workspace">
+<div class="content">
+<span class="company">CREATIVE STUDIO</span>
+<h3>Graphic Designer</h3>
+<p class="desc">Create visual designs, branding materials and digital content.</p>
+<div class="tags"><span class="tag">Full Time</span><span class="tag">On-site</span><span class="tag">Design</span></div>
+<div class="salary">PKR 45,000 – 70,000 / month</div>
+<div class="bottom"><span class="location">📍 Lahore</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="job" data-title="digital marketing executive" data-location="karachi" data-category="marketing" data-type="full-time" data-mode="remote">
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85" alt="Marketing team">
+<div class="content">
+<span class="company">DIGITAL MARKETING HUB</span>
+<h3>Digital Marketing Executive</h3>
+<p class="desc">Support online campaigns, social media and brand growth.</p>
+<div class="tags"><span class="tag">Full Time</span><span class="tag">Remote</span><span class="tag">Marketing</span></div>
+<div class="salary">PKR 50,000 – 75,000 / month</div>
+<div class="bottom"><span class="location">📍 Karachi</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="job" data-title="accounting assistant" data-location="islamabad" data-category="finance" data-type="part-time" data-mode="onsite">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85" alt="Finance work">
+<div class="content">
+<span class="company">GLOBAL FINANCE</span>
+<h3>Accounting Assistant</h3>
+<p class="desc">Assist with financial records, reports and daily accounts.</p>
+<div class="tags"><span class="tag">Part Time</span><span class="tag">On-site</span><span class="tag">Finance</span></div>
+<div class="salary">PKR 35,000 – 50,000 / month</div>
+<div class="bottom"><span class="location">📍 Islamabad</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="job" data-title="web development intern" data-location="rawalpindi" data-category="technology" data-type="internship" data-mode="onsite">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Web development">
+<div class="content">
+<span class="company">NEXTGEN TECHNOLOGIES</span>
+<h3>Web Development Intern</h3>
+<p class="desc">Learn practical web development and work on sample projects.</p>
+<div class="tags"><span class="tag">Internship</span><span class="tag">On-site</span><span class="tag">Technology</span></div>
+<div class="salary">PKR 20,000 – 30,000 / month</div>
+<div class="bottom"><span class="location">📍 Rawalpindi</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="job" data-title="online tutor" data-location="remote" data-category="education" data-type="part-time" data-mode="remote">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85" alt="Education workspace">
+<div class="content">
+<span class="company">NEXTGEN EDUCATION</span>
+<h3>Online Tutor</h3>
+<p class="desc">Support students through online learning and educational sessions.</p>
+<div class="tags"><span class="tag">Part Time</span><span class="tag">Remote</span><span class="tag">Education</span></div>
+<div class="salary">PKR 25,000 – 40,000 / month</div>
+<div class="bottom"><span class="location">📍 Remote</span><a class="apply" href="jobdetails.html">View Details</a></div>
+</div>
+</div>
+
+<div class="empty" id="empty">No jobs found. Try changing your search or filters.</div>
+</div>
+
+<section class="cta">
+<h2>Are You an Employer?</h2>
+<p>Share opportunities and connect with potential candidates.</p>
+<a href="postjob.html">Post a Job →</a>
+</section>
+
+</main>
+
+<footer>
+<p><strong>CareerConnect.</strong></p>
+<p>Connecting Talent With Opportunity</p>
+<p>© 2026 CareerConnect. All Rights Reserved.</p>
+</footer>
+
+<script>
+function filterJobs(){
+let keyword=document.getElementById("keyword").value.toLowerCase().trim();
+let location=document.getElementById("location").value.toLowerCase().trim();
+let category=document.getElementById("category").value;
+let type=document.getElementById("type").value;
+let mode=document.getElementById("mode").value;
+let cards=Array.from(document.querySelectorAll(".job"));
+let count=0;
+
+cards.forEach(card=>{
+let title=card.dataset.title;
+let loc=card.dataset.location;
+let match=title.includes(keyword) &&
+loc.includes(location) &&
+(!category || card.dataset.category===category) &&
+(!type || card.dataset.type===type) &&
+(!mode || card.dataset.mode===mode);
+
+card.style.display=match?"block":"none";
+if(match)count++;
+});
+
+let sort=document.getElementById("sort").value;
+let grid=document.getElementById("jobGrid");
+if(sort==="az")cards.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title));
+if(sort==="za")cards.sort((a,b)=>b.dataset.title.localeCompare(a.dataset.title));
+cards.forEach(card=>grid.insertBefore(card,document.getElementById("empty")));
+
+document.getElementById("empty").style.display=count===0?"block":"none";
+}
+
+function resetFilters(){
+document.getElementById("keyword").value="";
+document.getElementById("location").value="";
+document.getElementById("category").value="";
+document.getElementById("type").value="";
+document.getElementById("mode").value="";
+document.getElementById("sort").value="default";
+filterJobs();
+}
+
+document.getElementById("keyword").addEventListener("input",filterJobs);
+document.getElementById("location").addEventListener("input",filterJobs);
+
+const params=new URLSearchParams(window.location.search);
+if(params.get("search")){
+document.getElementById("keyword").value=params.get("search");
+filterJobs();
+}
+</script>
+
+</body>
+</html>

@@ -1,170 +1,383 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login - CareerConnect</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a Job | CareerConnect</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f8fc;color:#172b4d}
+
+header{
+background:white;padding:20px 7%;display:flex;
+justify-content:space-between;align-items:center;
+box-shadow:0 2px 12px #00000010;position:sticky;top:0;z-index:10
+}
+.logo{font-size:25px;font-weight:bold;color:#102b50}
+.logo span{color:#3985df}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#34445c;font-size:14px;font-weight:bold}
+nav a:hover{color:#3985df}
+.login{background:#102b50;color:white;padding:11px 20px;border-radius:7px}
+
+.hero{
+display:flex;align-items:center;justify-content:space-between;
+gap:35px;padding:65px 7%;background:#eaf2fc
+}
+.hero-content{flex:1}
+.hero h1{font-size:42px;color:#102b50;margin-bottom:18px}
+.hero h1 span{color:#3985df}
+.hero p{color:#687990;line-height:1.8;font-size:16px}
+.hero img{width:43%;max-width:480px;border-radius:15px}
+
+.container{max-width:1000px;margin:50px auto;padding:0 20px}
+.form-card{
+background:white;border-radius:15px;padding:35px;
+box-shadow:0 5px 25px #102b5010
+}
+.form-heading{text-align:center;margin-bottom:35px}
+.form-heading h2{font-size:28px;color:#102b50;margin-bottom:10px}
+.form-heading p{color:#8290a2;font-size:14px}
+
+.form-section{margin-bottom:32px}
+.form-section h3{
+font-size:19px;color:#102b50;padding-bottom:13px;
+border-bottom:1px solid #e8edf4;margin-bottom:22px
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin-bottom:19px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:9px;color:#34445c}
+input,select,textarea{
+width:100%;padding:14px;border:1px solid #dce4ef;
+border-radius:7px;outline:none;font-size:14px;color:#34445c;
+background:white
+}
+input:focus,select:focus,textarea:focus{border-color:#3985df;box-shadow:0 0 0 3px #3985df18}
+textarea{height:125px;resize:vertical;line-height:1.6}
+small{display:block;color:#96a1b0;margin-top:7px;font-size:12px}
+
+.check-row{display:flex;gap:10px;align-items:flex-start;margin:18px 0}
+.check-row input{width:auto;margin-top:3px}
+.check-row label{font-weight:normal;color:#687990;line-height:1.5}
+
+.submit{
+width:100%;padding:16px;background:#102b50;color:white;
+border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer
+}
+.submit:hover{background:#3985df}
+.note{
+background:#edf4fc;border-left:4px solid #3985df;
+padding:16px;margin-bottom:25px;color:#49617d;
+font-size:13px;line-height:1.7
+}
+
+.benefits{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;margin:45px 0
+}
+.benefit{
+background:white;padding:24px;border-radius:12px;
+text-align:center;box-shadow:0 4px 18px #00000008
+}
+.benefit div{font-size:30px;margin-bottom:12px}
+.benefit h3{font-size:16px;margin-bottom:9px}
+.benefit p{font-size:13px;color:#8290a2;line-height:1.6}
+
+footer{background:#0c203b;color:white;padding:40px 7% 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h3{margin-bottom:15px}
+footer p,footer a{color:#bdc9d8;font-size:14px;line-height:1.9}
+footer a{display:block;text-decoration:none}
+.copyright{text-align:center;border-top:1px solid #344761;padding-top:20px;color:#bdc9d8;font-size:13px}
+
+@media(max-width:750px){
+header{flex-wrap:wrap;gap:15px}
+nav{width:100%}
+.hero{flex-direction:column;text-align:center}
+.hero img{width:100%}
+.hero h1{font-size:32px}
+.grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.benefits{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.form-card{padding:22px}
+}
+</style>
 </head>
 
-<body bgcolor="#0B1220" text="white" link="#F5C542" vlink="#F5C542">
+<body>
 
-<center>
-<table width="100%" bgcolor="#111D32" cellpadding="18">
-<tr>
-<td>
-<font color="#F5C542" size="6"><b>CareerConnect</b></font>
-<font color="#AAB8CC" size="2"> | YOUR CAREER, YOUR FUTURE</font>
-</td>
-<td align="right">
-<a href="index.html">Home</a> &nbsp;&nbsp;
-<a href="jobs.html">Find Jobs</a> &nbsp;&nbsp;
-<a href="companies.html">Companies</a> &nbsp;&nbsp;
-<a href="postjob.html">Post a Job</a> &nbsp;&nbsp;
+<header>
+<div class="logo">Career<span>Connect.</span></div>
+<nav>
+<a href="index.html">Home</a>
+<a href="findjob.html">Find Jobs</a>
+<a href="jobdetails.html">Job Details</a>
+<a href="postjob.html">Post Job</a>
 <a href="contact.html">Contact</a>
-</td>
-</tr>
-</table>
-</center>
+<a href="login.html" class="login">Login</a>
+</nav>
+</header>
 
-<br><br><br>
+<section class="hero">
+<div class="hero-content">
+<h1>Find the Right Talent for Your <span>Company</span></h1>
+<p>
+Connect with talented professionals and discover
+the right candidates for your organization.
+Create an attractive job listing with CareerConnect.
+</p>
+</div>
 
-<center>
-<font color="#F5C542" size="2"><b>WELCOME TO CAREERCONNECT</b></font>
-<h1><font color="white" size="7">Your Career Starts Here</font></h1>
-<font color="#AAB8CC" size="3">
-Sign in to explore opportunities and take the next step in your career.
-</font>
-</center>
+<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+alt="Professional recruitment team">
+</section>
 
-<br><br>
+<div class="container">
 
-<table width="430" align="center" bgcolor="#17243A" cellpadding="28">
-<tr>
-<td>
+<div class="form-card">
 
-<center>
-<table bgcolor="#243955" cellpadding="15">
-<tr>
-<td>
-<font color="#F5C542" size="6"><b>CC</b></font>
-</td>
-</tr>
-</table>
+<div class="form-heading">
+<h2>Post a New Job</h2>
+<p>Complete the information below to create a job listing.</p>
+</div>
 
-<h1><font color="white" size="6">Welcome Back!</font></h1>
+<div class="note">
+<strong>Important:</strong> This is an educational demonstration
+form for the CareerConnect student project. Job information
+will be displayed as a sample submission, not published
+to a real recruitment database.
+</div>
 
-<font color="#AAB8CC" size="2">
-Please enter your details to sign in.
-</font>
-</center>
+<form id="jobForm">
 
-<br><br>
+<div class="form-section">
+<h3>01. Company Information</h3>
 
-<font color="#F5C542" size="3"><b>Email Address</b></font>
-<br><br>
-<input type="email" size="43" placeholder="Enter your email address">
+<div class="grid">
+<div class="field">
+<label>Company Name *</label>
+<input type="text" placeholder="Enter company name" required>
+</div>
 
-<br><br>
+<div class="field">
+<label>Company Email *</label>
+<input type="email" placeholder="company@example.com" required>
+</div>
 
-<font color="#F5C542" size="3"><b>Password</b></font>
-<br><br>
-<input type="password" size="43" placeholder="Enter your password">
+<div class="field">
+<label>Company Website</label>
+<input type="url" placeholder="https://www.example.com">
+</div>
 
-<br><br>
+<div class="field">
+<label>Industry</label>
+<select required>
+<option value="">Select industry</option>
+<option>Information Technology</option>
+<option>Education</option>
+<option>Healthcare</option>
+<option>Finance</option>
+<option>Marketing</option>
+<option>Engineering</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+</div>
 
-<table width="100%">
-<tr>
-<td>
-<input type="checkbox">
-<font color="#B8C5D8" size="2"> Remember Me</font>
-</td>
-<td align="right">
-<a href="contact.html"><font size="2">Forgot Password?</font></a>
-</td>
-</tr>
-</table>
+<div class="form-section">
+<h3>02. Job Information</h3>
 
-<br><br>
+<div class="grid">
+<div class="field">
+<label>Job Title *</label>
+<input type="text" placeholder="e.g. Frontend Developer" required>
+</div>
 
-<center>
-<input type="submit" value="          LOGIN TO YOUR ACCOUNT          ">
-</center>
+<div class="field">
+<label>Job Category *</label>
+<select required>
+<option value="">Choose category</option>
+<option>Technology</option>
+<option>Business</option>
+<option>Marketing</option>
+<option>Design</option>
+<option>Healthcare</option>
+<option>Education</option>
+<option>Engineering</option>
+</select>
+</div>
 
-<br><br>
+<div class="field">
+<label>Employment Type *</label>
+<select required>
+<option value="">Select employment type</option>
+<option>Full Time</option>
+<option>Part Time</option>
+<option>Internship</option>
+<option>Contract</option>
+</select>
+</div>
 
-<hr color="#34445D">
+<div class="field">
+<label>Work Mode *</label>
+<select required>
+<option value="">Select work mode</option>
+<option>On-site</option>
+<option>Remote</option>
+<option>Hybrid</option>
+</select>
+</div>
 
-<center>
-<font color="#AAB8CC" size="2">Don't have an account?</font>
-<br><br>
-<a href="contact.html"><b>Create New Account</b></a>
-<br><br>
-<font color="#AAB8CC" size="2">By continuing, you agree to our</font>
-<br>
-<a href="contact.html">Terms & Conditions</a>
-</center>
+<div class="field">
+<label>Job Location *</label>
+<input type="text" placeholder="e.g. Islamabad, Pakistan" required>
+</div>
 
-</td>
-</tr>
-</table>
+<div class="field">
+<label>Experience Required</label>
+<select>
+<option>Fresh / Entry Level</option>
+<option>1–2 Years</option>
+<option>3–5 Years</option>
+<option>5+ Years</option>
+</select>
+</div>
+</div>
+</div>
 
-<br><br>
+<div class="form-section">
+<h3>03. Salary & Application</h3>
 
-<center>
-<font color="#F5C542" size="4"><b>Why Join CareerConnect?</b></font>
-<br><br>
+<div class="grid">
+<div class="field">
+<label>Minimum Salary (PKR)</label>
+<input type="number" min="0" placeholder="e.g. 40000">
+</div>
 
-<table width="85%" bgcolor="#17243A" cellpadding="20">
-<tr>
-<td align="center">
-<font color="#F5C542" size="5"><b>01</b></font>
-<br><br>
-<b>Find Opportunities</b>
-<br><br>
-<font color="#B8C5D8" size="2">Discover jobs that match your interests.</font>
-</td>
+<div class="field">
+<label>Maximum Salary (PKR)</label>
+<input type="number" min="0" placeholder="e.g. 80000">
+</div>
 
-<td align="center">
-<font color="#F5C542" size="5"><b>02</b></font>
-<br><br>
-<b>Build Your Career</b>
-<br><br>
-<font color="#B8C5D8" size="2">Explore professional growth opportunities.</font>
-</td>
+<div class="field">
+<label>Application Deadline *</label>
+<input type="date" id="deadline" required>
+</div>
 
-<td align="center">
-<font color="#F5C542" size="5"><b>03</b></font>
-<br><br>
-<b>Connect With Employers</b>
-<br><br>
-<font color="#B8C5D8" size="2">Discover companies and workplaces.</font>
-</td>
-</tr>
-</table>
-</center>
+<div class="field">
+<label>Number of Vacancies</label>
+<input type="number" min="1" placeholder="e.g. 3">
+</div>
+</div>
+</div>
 
-<br><br>
+<div class="form-section">
+<h3>04. Job Description</h3>
 
-<center>
-<table width="100%" bgcolor="#111D32" cellpadding="22">
-<tr>
-<td align="center">
-<font color="#F5C542" size="5"><b>CareerConnect</b></font>
-<br><br>
-<font color="#AAB8CC" size="2">
-Connecting Talent With Opportunities
-<br><br>
-Developed by Khizar ul Islam
-<br><br>
-© 2026 CareerConnect. All Rights Reserved.
-</font>
-<br><br>
-<a href="index.html">Home</a> |
-<a href="jobs.html">Jobs</a> |
-<a href="companies.html">Companies</a> |
+<div class="field">
+<label>Job Description *</label>
+<textarea placeholder="Describe the job and the role..." required></textarea>
+</div>
+
+<div class="field">
+<label>Key Responsibilities *</label>
+<textarea placeholder="Write the main responsibilities..." required></textarea>
+</div>
+
+<div class="field">
+<label>Required Qualifications *</label>
+<textarea placeholder="Mention education and qualifications..." required></textarea>
+</div>
+
+<div class="field">
+<label>Required Skills</label>
+<textarea placeholder="e.g. HTML, CSS, JavaScript, Communication..."></textarea>
+</div>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="agree" required>
+<label for="agree">I confirm that the information entered above is accurate for this educational demonstration.</label>
+</div>
+
+<button type="submit" class="submit">Submit Job Listing →</button>
+
+</form>
+
+</div>
+
+<div class="benefits">
+
+<div class="benefit">
+<div>👥</div>
+<h3>Reach More Talent</h3>
+<p>Showcase opportunities to a wider audience of job seekers.</p>
+</div>
+
+<div class="benefit">
+<div>📋</div>
+<h3>Easy Job Posting</h3>
+<p>Create organized and informative job listings.</p>
+</div>
+
+<div class="benefit">
+<div>🚀</div>
+<h3>Grow Your Team</h3>
+<p>Discover talented professionals for your organization.</p>
+</div>
+
+</div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>CareerConnect.</h3>
+<p>Your gateway to exciting career opportunities.
+Connect with employers and build your future.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="findjob.html">Find Jobs</a>
+<a href="postjob.html">Post Job</a>
+</div>
+<div>
+<h3>Account</h3>
+<a href="login.html">Login</a>
 <a href="contact.html">Contact</a>
-</td>
-</tr>
-</table>
-</center>
+<a href="jobdetails.html">Job Details</a>
+</div>
+</div>
+<div class="copyright">© 2026 CareerConnect. All Rights Reserved.</div>
+</footer>
+
+<script>
+document.getElementById("jobForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const min=document.querySelector('input[placeholder="e.g. 40000"]').value;
+const max=document.querySelector('input[placeholder="e.g. 80000"]').value;
+
+if(min && max && Number(max)<Number(min)){
+alert("Maximum salary cannot be less than minimum salary.");
+return;
+}
+
+alert("Thank you! Your sample job listing has been submitted successfully.");
+this.reset();
+});
+
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
+.toISOString().split("T")[0];
+
+document.getElementById("deadline").min=localDate;
+</script>
 
 </body>
 </html>

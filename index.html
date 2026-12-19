@@ -1,383 +1,524 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CareerConnect | Home</title>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerConnect | Find Your Dream Job</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f8fc;
+    color:#172b4d;
+}
+
+header{
+    background:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 12px #00000010;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#102b50;
+}
+
+.logo span{color:#3985df;}
+
+nav a{
+    text-decoration:none;
+    color:#34445c;
+    margin:0 12px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{color:#3985df;}
+
+.login{
+    background:#102b50;
+    color:white;
+    padding:11px 23px;
+    border-radius:7px;
+    text-decoration:none;
+}
+
+.hero{
+    padding:75px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:35px;
+    background:linear-gradient(120deg,#e9f2ff,#f8fbff);
+}
+
+.hero-content{flex:1;}
+
+.hero h1{
+    font-size:48px;
+    line-height:1.2;
+    margin-bottom:20px;
+    color:#102b50;
+}
+
+.hero h1 span{color:#3985df;}
+
+.hero p{
+    color:#65758b;
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.search{
+    display:flex;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 5px 25px #102b5015;
+    max-width:570px;
+}
+
+.search input{
+    width:100%;
+    padding:13px;
+    border:0;
+    outline:none;
+    font-size:14px;
+}
+
+.search button{
+    background:#3985df;
+    color:white;
+    border:0;
+    padding:14px 23px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero-img{
+    flex:1;
+    text-align:center;
+}
+
+.hero-img img{
+    width:100%;
+    max-width:490px;
+    border-radius:18px;
+    box-shadow:0 12px 35px #102b5020;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:80px;
+    padding:30px 15px;
+    background:white;
+    text-align:center;
+}
+
+.stats h2{color:#3985df;font-size:26px;}
+.stats p{color:#758398;font-size:13px;margin-top:5px;}
+
+section{
+    padding:65px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-size:32px;
+    color:#102b50;
+    margin-bottom:10px;
+}
+
+.section-title p{color:#7a8798;}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.category{
+    background:white;
+    padding:27px 15px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 4px 18px #00000008;
+    transition:.3s;
+}
+
+.category:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 25px #102b5015;
+}
+
+.category .icon{font-size:32px;margin-bottom:12px;}
+.category h3{font-size:16px;margin-bottom:8px;}
+.category p{font-size:13px;color:#8491a3;}
+
+.jobs{
+    background:#edf4fc;
+}
+
+.job-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.job-card{
+    background:white;
+    padding:25px;
+    border-radius:13px;
+    border:1px solid #e7edf5;
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px #102b5015;
+}
+
+.company-icon{
+    width:48px;
+    height:48px;
+    background:#e7f1ff;
+    color:#3985df;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    margin-bottom:18px;
+}
+
+.job-card h3{margin-bottom:9px;}
+.company{color:#7c8999;font-size:14px;margin-bottom:17px;}
+
+.tags span{
+    display:inline-block;
+    background:#edf4fc;
+    color:#42658c;
+    padding:7px 10px;
+    border-radius:5px;
+    font-size:12px;
+    margin:3px;
+}
+
+.job-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+}
+
+.salary{font-size:13px;font-weight:bold;color:#102b50;}
+
+.apply{
+    background:#102b50;
+    color:white;
+    padding:9px 15px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.about img{
+    width:45%;
+    border-radius:15px;
+}
+
+.about-content{flex:1;}
+
+.about-content h2{
+    font-size:32px;
+    margin-bottom:18px;
+    color:#102b50;
+}
+
+.about-content p{
+    color:#718096;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.about-content li{
+    list-style:none;
+    margin:13px 0;
+    color:#40546d;
+}
+
+.cta{
+    background:#102b50;
+    color:white;
+    text-align:center;
+    border-radius:15px;
+    padding:55px 20px;
+}
+
+.cta h2{font-size:30px;margin-bottom:15px;}
+.cta p{color:#d2deed;margin-bottom:25px;}
+
+.cta a{
+    background:#3985df;
+    color:white;
+    text-decoration:none;
+    padding:13px 25px;
+    border-radius:7px;
+}
+
+footer{
+    background:#0c203b;
+    color:white;
+    padding:45px 7% 20px;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:30px;
+    margin-bottom:35px;
+}
+
+footer h3{margin-bottom:15px;}
+footer p{color:#bdc9d8;line-height:1.8;font-size:14px;}
+
+footer a{
+    display:block;
+    color:#bdc9d8;
+    text-decoration:none;
+    margin:10px 0;
+    font-size:14px;
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid #344761;
+    padding-top:20px;
+    color:#bdc9d8;
+    font-size:13px;
+}
+
+@media(max-width:850px){
+    header{flex-wrap:wrap;gap:15px;}
+    nav{width:100%;display:flex;flex-wrap:wrap;gap:12px;}
+    nav a{margin:0;}
+    .hero{flex-direction:column;text-align:center;}
+    .hero h1{font-size:36px;}
+    .search{margin:auto;}
+    .stats{gap:25px;flex-wrap:wrap;}
+    .categories{grid-template-columns:repeat(2,1fr);}
+    .job-grid{grid-template-columns:1fr;}
+    .about{flex-direction:column;}
+    .about img{width:100%;}
+    .footer-content{grid-template-columns:1fr;}
+}
+</style>
 </head>
 
-<body bgcolor="#0B1220" text="white" link="#F5C542" vlink="#F5C542" alink="white">
-
-<!-- NAVIGATION BAR -->
-<table width="100%" bgcolor="#111D32" cellpadding="20">
-<tr>
-<td width="28%">
-    <font color="#F5C542" size="6"><b>CareerConnect</b></font>
-    <br>
-    <font color="#B8C5D9" size="2">YOUR CAREER. YOUR FUTURE.</font>
-</td>
-
-<td align="right">
-    <font size="3">
-    <a href="index.html"><b>Home</b></a> &nbsp;&nbsp;
-    <a href="jobs.html">Find Jobs</a> &nbsp;&nbsp;
-    <a href="jobdetails.html">Job Details</a>
-    <a href="companies.html">Companies</a> &nbsp;&nbsp;
-    <a href="postjob.html">Post a Job</a> &nbsp;&nbsp;
-    <a href="contact.html">Contact</a> &nbsp;&nbsp;
-    <a href="login.html">Login</a>
-    </font>
-</td>
-</tr>
-</table>
-
-<!-- HERO SECTION -->
-<br><br><br>
-
-<table width="88%" align="center" cellpadding="15">
-<tr>
-
-<td width="60%" valign="middle">
-
-    <font color="#F5C542" size="3">
-    <b>WELCOME TO CAREERCONNECT</b>
-    </font>
-
-    <h1>
-        <font size="7" color="white">
-        Discover Your<br>
-        <font color="#F5C542">Dream Career</font><br>
-        Start Today.
-        </font>
-    </h1>
-
-    <font size="4" color="#B8C5D9">
-    Find exciting career opportunities, connect with leading
-    companies and take the next step towards your professional future.
-    </font>
-
-    <br><br><br>
-
-    <a href="jobs.html"><b>EXPLORE JOBS</b></a>
-    &nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="companies.html"><b>EXPLORE COMPANIES</b></a>
-
-    <br><br><br>
-
-    <font color="#F5C542" size="3">
-    <b>Find Opportunities. Build Your Future.</b>
-    </font>
-
-</td>
-
-<td width="40%" align="center" valign="middle">
-    <table width="100%" bgcolor="#17243A" cellpadding="25">
-    <tr>
-    <td align="center">
-        <font color="#F5C542" size="7"><b>CC</b></font>
-        <h2>CareerConnect</h2>
-        <font color="#B8C5D9" size="3">
-        A Gateway to New Opportunities
-        </font>
-        <hr color="#40506A">
-        <h3>Explore. Connect. Grow.</h3>
-        <p>Discover possibilities and move forward with confidence.</p>
-        <br>
-        <a href="jobs.html"><b>Start Exploring →</b></a>
-    </td>
-    </tr>
-    </table>
-</td>
-
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- INTRODUCTION -->
-<table width="100%" bgcolor="#111D32" cellpadding="40">
-<tr>
-<td align="center">
-    <font color="#F5C542" size="3"><b>ABOUT OUR PLATFORM</b></font>
-    <h1>Connecting Talent With Opportunity</h1>
-
-    <font color="#B8C5D9" size="4">
-    CareerConnect is an online job portal concept designed to
-    bring job seekers and employers together.
-    <br>
-    Our platform provides a simple way to explore careers,
-    discover organizations and learn about employment opportunities.
-    </font>
-</td>
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- THREE MAIN FEATURES -->
-<center>
-    <font color="#F5C542" size="3"><b>WHAT WE OFFER</b></font>
-    <h1>Everything Starts With an Opportunity</h1>
-</center>
-
-<table width="88%" align="center" cellpadding="12">
-<tr>
-
-<td width="33%" bgcolor="#17243A" align="center" valign="top">
-    <font color="#F5C542" size="6"><b>01</b></font>
-    <h2>Find Opportunities</h2>
-    <p>Explore different job categories and discover opportunities that match your interests.</p>
-    <a href="jobs.html"><b>Find Jobs →</b></a>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center" valign="top">
-    <font color="#F5C542" size="6"><b>02</b></font>
-    <h2>Discover Companies</h2>
-    <p>Learn about organizations, industries and the companies offering career opportunities.</p>
-    <a href="companies.html"><b>View Companies →</b></a>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center" valign="top">
-    <font color="#F5C542" size="6"><b>03</b></font>
-    <h2>Hire Talent</h2>
-    <p>Employers can share their vacancies and introduce employment opportunities.</p>
-    <a href="postjob.html"><b>Post a Job →</b></a>
-</td>
-
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- CATEGORIES -->
-<table width="100%" bgcolor="#111D32" cellpadding="30">
-<tr>
-<td align="center">
-    <font color="#F5C542" size="3"><b>CAREER PATHS</b></font>
-    <h1>Explore Popular Industries</h1>
-    <font color="#B8C5D9" size="3">
-    Discover different fields and explore your professional interests.
-    </font>
-</td>
-</tr>
-</table>
-
-<table width="88%" align="center" cellpadding="12">
-<tr>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Technology</b></font>
-    <p>Software, IT and Web Development</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Marketing</b></font>
-    <p>Digital Marketing and Advertising</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Finance</b></font>
-    <p>Accounting and Business</p>
-</td>
-
-</tr>
-
-<tr>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Education</b></font>
-    <p>Teaching and Training</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Creative Design</b></font>
-    <p>Graphics and Visual Communication</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="5"><b>Customer Service</b></font>
-    <p>Support and Communication</p>
-</td>
-
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- FEATURED COMPANIES -->
-<center>
-    <font color="#F5C542" size="3"><b>OUR EMPLOYER NETWORK</b></font>
-    <h1>Explore Featured Companies</h1>
-    <font color="#B8C5D9">
-    Discover organizations across different industries.
-    </font>
-</center>
-
-<br>
-
-<table width="88%" align="center" cellpadding="12">
-<tr>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="6"><b>T</b></font>
-    <h2>TechVision Solutions</h2>
-    <p>Information Technology</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="6"><b>D</b></font>
-    <h2>Digital Growth Agency</h2>
-    <p>Digital Marketing</p>
-</td>
-
-<td width="33%" bgcolor="#17243A" align="center">
-    <font color="#F5C542" size="6"><b>F</b></font>
-    <h2>Future Systems</h2>
-    <p>IT Services</p>
-</td>
-
-</tr>
-</table>
-
-<center>
-    <br>
-    <a href="companies.html"><b>VIEW ALL COMPANIES →</b></a>
-</center>
-
-<br><br><br>
-
-<!-- HOW IT WORKS -->
-<table width="100%" bgcolor="#111D32" cellpadding="30">
-<tr>
-<td align="center">
-    <font color="#F5C542" size="3"><b>SIMPLE PROCESS</b></font>
-    <h1>How CareerConnect Works</h1>
-</td>
-</tr>
-</table>
-
-<table width="88%" align="center" cellpadding="15">
-<tr>
-
-<td width="33%" align="center" bgcolor="#17243A">
-    <font color="#F5C542" size="6"><b>01</b></font>
-    <h2>Explore</h2>
-    <p>Visit our platform and explore career opportunities.</p>
-</td>
-
-<td width="33%" align="center" bgcolor="#17243A">
-    <font color="#F5C542" size="6"><b>02</b></font>
-    <h2>Connect</h2>
-    <p>Discover companies and learn about available positions.</p>
-</td>
-
-<td width="33%" align="center" bgcolor="#17243A">
-    <font color="#F5C542" size="6"><b>03</b></font>
-    <h2>Grow</h2>
-    <p>Take the next step towards your professional goals.</p>
-</td>
-
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- WHY CHOOSE US -->
-<center>
-    <font color="#F5C542" size="3"><b>OUR PURPOSE</b></font>
-    <h1>Why CareerConnect?</h1>
-</center>
-
-<table width="85%" align="center" bgcolor="#17243A" cellpadding="25">
-<tr>
-<td>
-    <h2><font color="#F5C542">Simple Experience</font></h2>
-    <p>Explore the website through clearly organized sections and easy navigation.</p>
-
-    <hr color="#40506A">
-
-    <h2><font color="#F5C542">Multiple Career Fields</font></h2>
-    <p>Discover opportunities across technology, business, education and other industries.</p>
-
-    <hr color="#40506A">
-
-    <h2><font color="#F5C542">Employer Connections</font></h2>
-    <p>Learn about organizations and their employment opportunities.</p>
-
-    <hr color="#40506A">
-
-    <h2><font color="#F5C542">Career Development</font></h2>
-    <p>Explore different professional paths and take steps towards your future.</p>
-</td>
-</tr>
-</table>
-
-<br><br><br>
-
-<!-- CALL TO ACTION -->
-<table width="100%" bgcolor="#17243A" cellpadding="40">
-<tr>
-<td align="center">
-    <font color="#F5C542" size="3"><b>YOUR NEXT CHAPTER STARTS HERE</b></font>
-    <h1>Ready to Explore New Opportunities?</h1>
-    <font color="#B8C5D9" size="4">
-    Take a step towards your career journey with CareerConnect.
-    </font>
-    <br><br><br>
-    <a href="jobs.html"><b>EXPLORE JOBS</b></a>
-    &nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="contact.html"><b>CONTACT US</b></a>
-</td>
-</tr>
-</table>
-
-<br><br>
-
-<!-- FOOTER -->
-<table width="100%" bgcolor="#111D32" cellpadding="25">
-<tr>
-
-<td width="35%" valign="top">
-    <font color="#F5C542" size="5"><b>CareerConnect</b></font>
-    <p>Your Career. Your Future.</p>
-    <p>A platform connecting people with career opportunities.</p>
-</td>
-
-<td width="20%" valign="top">
-    <font color="#F5C542" size="4"><b>Quick Links</b></font>
-    <p><a href="index.html">Home</a></p>
-    <p><a href="jobs.html">Find Jobs</a></p>
-    <p><a href="companies.html">Companies</a></p>
-</td>
-
-<td width="20%" valign="top">
-    <font color="#F5C542" size="4"><b>Explore</b></font>
-    <p><a href="postjob.html">Post a Job</a></p>
-    <p><a href="login.html">Login</a></p>
-    <p><a href="contact.html">Contact</a></p>
-</td>
-
-<td width="25%" valign="top">
-    <font color="#F5C542" size="4"><b>Project Details</b></font>
-    <p>Developed by Khizar ul Islam</p>
-    <p>Registration: 2680203</p>
-    <p>Section: 1B</p>
-    <p>Software Engineering</p>
-    <p>SZABIST Islamabad</p>
-</td>
-
-</tr>
-
-<tr>
-<td colspan="4" align="center">
-    <hr color="#40506A">
-    <font color="#B8C5D9" size="2">
-    © 2026 CareerConnect. All Rights Reserved.
-    <br><br>
-    ITC Lab Project | SZABIST Islamabad
-    </font>
-</td>
-</tr>
-</table>
+<body>
+
+<header>
+    <div class="logo">Career<span>Connect.</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="findjob.html">Find Jobs</a>
+        <a href="jobdetails.html">Job Details</a>
+        <a href="postjob.html">Post Job</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login">Login</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Find Your <span>Dream Job</span> & Build Your Future</h1>
+        <p>
+            Discover exciting career opportunities, connect with
+            top companies and take the next step towards your
+            professional success.
+        </p>
+
+        <div class="search">
+            <input type="text" id="jobSearch" placeholder="Enter job title...">
+            <button onclick="searchJobs()">Search</button>
+        </div>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+        alt="Professional team working together">
+    </div>
+</div>
+
+<div class="stats">
+    <div><h2>500+</h2><p>Available Jobs</p></div>
+    <div><h2>200+</h2><p>Companies</p></div>
+    <div><h2>1K+</h2><p>Job Seekers</p></div>
+    <div><h2>300+</h2><p>Successful Hires</p></div>
+</div>
+
+<section>
+    <div class="section-title">
+        <h2>Explore Job Categories</h2>
+        <p>Find opportunities in your favourite professional field.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category"><div class="icon">💻</div><h3>Technology</h3><p>Software & IT Jobs</p></div>
+        <div class="category"><div class="icon">📊</div><h3>Business</h3><p>Management & Finance</p></div>
+        <div class="category"><div class="icon">🎨</div><h3>Design</h3><p>Creative Opportunities</p></div>
+        <div class="category"><div class="icon">📢</div><h3>Marketing</h3><p>Digital Marketing Jobs</p></div>
+        <div class="category"><div class="icon">🏥</div><h3>Healthcare</h3><p>Medical Careers</p></div>
+        <div class="category"><div class="icon">🎓</div><h3>Education</h3><p>Teaching Opportunities</p></div>
+        <div class="category"><div class="icon">🏗️</div><h3>Engineering</h3><p>Engineering Careers</p></div>
+        <div class="category"><div class="icon">🌍</div><h3>Remote Jobs</h3><p>Work From Anywhere</p></div>
+    </div>
+</section>
+
+<section class="jobs" id="featured-jobs">
+    <div class="section-title">
+        <h2>Featured Jobs</h2>
+        <p>Explore some exciting career opportunities.</p>
+    </div>
+
+    <div class="job-grid">
+
+        <div class="job-card">
+            <div class="company-icon">💻</div>
+            <h3>Frontend Developer</h3>
+            <div class="company">Tech Solutions</div>
+            <div class="tags"><span>Full Time</span><span>On-site</span></div>
+            <div class="job-bottom">
+                <span class="salary">Rs. 60,000 / month</span>
+                <a href="jobdetails.html" class="apply">Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-icon">📈</div>
+            <h3>Digital Marketing</h3>
+            <div class="company">Growth Media</div>
+            <div class="tags"><span>Full Time</span><span>Hybrid</span></div>
+            <div class="job-bottom">
+                <span class="salary">Rs. 50,000 / month</span>
+                <a href="jobdetails.html" class="apply">Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-icon">🎨</div>
+            <h3>Graphic Designer</h3>
+            <div class="company">Creative Studio</div>
+            <div class="tags"><span>Part Time</span><span>Remote</span></div>
+            <div class="job-bottom">
+                <span class="salary">Rs. 45,000 / month</span>
+                <a href="jobdetails.html" class="apply">Apply Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
+        alt="Team collaborating in an office">
+
+        <div class="about-content">
+            <h2>Why Choose CareerConnect?</h2>
+            <p>
+                CareerConnect helps job seekers explore career
+                opportunities and connect with employers through
+                a simple and professional platform.
+            </p>
+            <ul>
+                <li>✓ Easy job search experience</li>
+                <li>✓ Multiple career categories</li>
+                <li>✓ Simple and user-friendly interface</li>
+                <li>✓ Opportunities for fresh graduates</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="cta">
+        <h2>Ready to Start Your Career?</h2>
+        <p>Explore opportunities and take the next step in your professional journey.</p>
+        <a href="findjob.html">Explore Jobs</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>CareerConnect.</h3>
+            <p>Your gateway to exciting career opportunities.
+            Find jobs, connect with companies and build your future.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="findjob.html">Find Jobs</a>
+            <a href="postjob.html">Post a Job</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div>
+            <h3>Account</h3>
+            <a href="login.html">Login</a>
+            <a href="findjob.html">Explore Jobs</a>
+            <a href="jobdetails.html">Job Details</a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 CareerConnect. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+function searchJobs(){
+    let query = document.getElementById("jobSearch").value.trim();
+
+    if(query === ""){
+        alert("Please enter a job title.");
+        return;
+    }
+
+    window.location.href =
+    "findjob.html?search=" + encodeURIComponent(query);
+}
+</script>
 
 </body>
 </html>
