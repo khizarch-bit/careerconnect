@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Job - CareerConnect</title>
+</head>
+
+<body bgcolor="#0B1220" text="white" link="#F5C542" vlink="#F5C542" alink="white">
+
+<!-- HEADER -->
+<table width="100%" bgcolor="#111D32" cellpadding="18">
+<tr>
+<td width="30%">
+    <font color="#F5C542" size="6"><b>CareerConnect</b></font>
+    <br>
+    <font size="2" color="white">Your Career, Your Future</font>
+</td>
+<td align="right">
+    <a href="index.html">Home</a> &nbsp;&nbsp;
+    <a href="jobs.html">Find Jobs</a> &nbsp;&nbsp;
+    <a href="jobdetails.html">Job Details</a> &nbsp;&nbsp;
+    <a href="companies.html">Companies</a> &nbsp;&nbsp;
+    <a href="postjob.html">Post a Job</a> &nbsp;&nbsp;
+    <a href="contact.html">Contact</a> &nbsp;&nbsp;
+    <a href="login.html">Login</a>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<!-- HERO -->
+<center>
+    <font color="#F5C542" size="3"><b>EMPLOYER PORTAL</b></font>
+    <h1><font size="7">Post a Job</font></h1>
+    <font color="#B8C5D9" size="4">
+        Find talented people and build your dream team.<br>
+        Share your job opportunity with the right candidates.
+    </font>
+</center>
+
+<br><br>
+
+<!-- INTRODUCTION -->
+<table width="85%" align="center" bgcolor="#17243A" cellpadding="22">
+<tr>
+<td>
+    <font color="#F5C542" size="5"><b>Welcome, Employers!</b></font>
+    <p>
+    CareerConnect helps organizations connect with job seekers.
+    Complete the form below to create a professional job listing
+    and share your employment opportunity.
+    </p>
+    <font color="#B8C5D9">
+    Please provide accurate information in all required fields.
+    </font>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<!-- MAIN FORM -->
+<table width="85%" align="center" bgcolor="#17243A" cellpadding="25">
+<tr>
+<td>
+
+<center>
+    <font color="#F5C542" size="5"><b>Job Posting Form</b></font>
+    <p><font color="#B8C5D9">Fill in the details below</font></p>
+</center>
+
+<form action="#" method="post">
+
+<!-- COMPANY DETAILS -->
+<font color="#F5C542" size="4"><b>01. Company Information</b></font>
+<hr color="#40506A">
+
+<table width="100%" cellpadding="10">
+<tr>
+<td width="50%">
+    <b>Company Name *</b><br>
+    <input type="text" name="company" size="42" placeholder="Enter company name" required>
+</td>
+<td width="50%">
+    <b>Company Email *</b><br>
+    <input type="email" name="company_email" size="42" placeholder="Enter company email" required>
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Company Website</b><br>
+    <input type="url" name="website" size="42" placeholder="https://www.example.com">
+</td>
+<td>
+    <b>Contact Number *</b><br>
+    <input type="tel" name="phone" size="42" placeholder="Enter contact number" required>
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Company Industry *</b><br>
+    <select name="industry" required>
+        <option value="">Select Industry</option>
+        <option>Information Technology</option>
+        <option>Software Development</option>
+        <option>Digital Marketing</option>
+        <option>Education</option>
+        <option>Finance and Accounting</option>
+        <option>Healthcare</option>
+        <option>Business Services</option>
+        <option>Other</option>
+    </select>
+</td>
+<td>
+    <b>Company Location *</b><br>
+    <input type="text" name="company_location" size="42" placeholder="Enter city" required>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- JOB DETAILS -->
+<font color="#F5C542" size="4"><b>02. Job Information</b></font>
+<hr color="#40506A">
+
+<table width="100%" cellpadding="10">
+<tr>
+<td width="50%">
+    <b>Job Title *</b><br>
+    <input type="text" name="job_title" size="42" placeholder="Example: Web Developer" required>
+</td>
+<td width="50%">
+    <b>Job Category *</b><br>
+    <select name="category" required>
+        <option value="">Select Category</option>
+        <option>Information Technology</option>
+        <option>Software Engineering</option>
+        <option>Web Development</option>
+        <option>Digital Marketing</option>
+        <option>Graphic Designing</option>
+        <option>Customer Support</option>
+        <option>Accounting and Finance</option>
+        <option>Education</option>
+        <option>Administration</option>
+    </select>
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Job Location *</b><br>
+    <input type="text" name="location" size="42" placeholder="Example: Islamabad" required>
+</td>
+<td>
+    <b>Job Type *</b><br>
+    <select name="job_type" required>
+        <option value="">Select Job Type</option>
+        <option>Full Time</option>
+        <option>Part Time</option>
+        <option>Internship</option>
+        <option>Remote</option>
+        <option>Contract</option>
+        <option>Freelance</option>
+    </select>
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Experience Required *</b><br>
+    <select name="experience" required>
+        <option value="">Select Experience</option>
+        <option>Fresh / No Experience</option>
+        <option>Less than 1 Year</option>
+        <option>1-2 Years</option>
+        <option>2-3 Years</option>
+        <option>3-5 Years</option>
+        <option>5+ Years</option>
+    </select>
+</td>
+<td>
+    <b>Number of Vacancies *</b><br>
+    <input type="number" name="vacancies" min="1" placeholder="Enter vacancies" required>
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Minimum Salary (PKR)</b><br>
+    <input type="number" name="min_salary" placeholder="Example: 40000">
+</td>
+<td>
+    <b>Maximum Salary (PKR)</b><br>
+    <input type="number" name="max_salary" placeholder="Example: 60000">
+</td>
+</tr>
+
+<tr>
+<td>
+    <b>Application Deadline *</b><br>
+    <input type="date" name="deadline" required>
+</td>
+<td>
+    <b>Qualification Required</b><br>
+    <select name="qualification">
+        <option>Select Qualification</option>
+        <option>Matric</option>
+        <option>Intermediate</option>
+        <option>Bachelor's Degree</option>
+        <option>Master's Degree</option>
+        <option>Diploma</option>
+        <option>Other</option>
+    </select>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- JOB DESCRIPTION -->
+<font color="#F5C542" size="4"><b>03. Job Description</b></font>
+<hr color="#40506A">
+
+<b>About This Job *</b><br>
+<textarea name="description" rows="6" cols="90" placeholder="Write a detailed job description..." required></textarea>
+
+<br><br>
+
+<b>Job Responsibilities *</b><br>
+<textarea name="responsibilities" rows="6" cols="90" placeholder="Describe the main responsibilities..." required></textarea>
+
+<br><br>
+
+<b>Required Skills *</b><br>
+<textarea name="skills" rows="5" cols="90" placeholder="Mention the skills required for this job..." required></textarea>
+
+<br><br>
+
+<b>Additional Requirements</b><br>
+<textarea name="requirements" rows="4" cols="90" placeholder="Enter any additional requirements..."></textarea>
+
+<br><br>
+
+<!-- APPLICATION DETAILS -->
+<font color="#F5C542" size="4"><b>04. Application Information</b></font>
+<hr color="#40506A">
+
+<table width="100%" cellpadding="10">
+<tr>
+<td width="50%">
+    <b>Application Email *</b><br>
+    <input type="email" name="application_email" size="42" placeholder="Where candidates should apply" required>
+</td>
+<td width="50%">
+    <b>Application Method *</b><br>
+    <select name="application_method" required>
+        <option value="">Select Method</option>
+        <option>Email</option>
+        <option>Company Website</option>
+        <option>Direct Contact</option>
+    </select>
+</td>
+</tr>
+</table>
+
+<br>
+
+<center>
+    <input type="checkbox" name="confirm" required>
+    I confirm that the information provided is accurate.
+    <br><br><br>
+
+    <input type="submit" value="Submit Job Posting">
+    &nbsp;&nbsp;&nbsp;
+    <input type="reset" value="Clear Form">
+</center>
+
+</form>
+
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<!-- WHY POST WITH US -->
+<center>
+    <font color="#F5C542" size="3"><b>WHY CAREERCONNECT?</b></font>
+    <h1>Reach the Right Talent</h1>
+</center>
+
+<table width="85%" align="center" cellpadding="15">
+<tr>
+<td width="33%" bgcolor="#17243A" align="center">
+    <font color="#F5C542" size="5"><b>01</b></font>
+    <h3>Easy Job Posting</h3>
+    <p>Share job details through a simple and organized form.</p>
+</td>
+<td width="33%" bgcolor="#17243A" align="center">
+    <font color="#F5C542" size="5"><b>02</b></font>
+    <h3>Reach Candidates</h3>
+    <p>Present your opportunities to people searching for jobs.</p>
+</td>
+<td width="33%" bgcolor="#17243A" align="center">
+    <font color="#F5C542" size="5"><b>03</b></font>
+    <h3>Build Your Team</h3>
+    <p>Discover potential candidates for your organization.</p>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<!-- HELP SECTION -->
+<table width="85%" align="center" bgcolor="#17243A" cellpadding="25">
+<tr>
+<td align="center">
+    <font color="#F5C542" size="5"><b>Need Help Posting a Job?</b></font>
+    <p>Our support team is available to help you with your questions.</p>
+    <a href="contact.html"><b>Contact Support</b></a>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<!-- FOOTER -->
+<table width="100%" bgcolor="#111D32" cellpadding="25">
+<tr>
+<td width="35%" valign="top">
+    <font color="#F5C542" size="5"><b>CareerConnect</b></font>
+    <p>Your Career, Your Future.</p>
+    <p>Connecting employers with opportunities and talent.</p>
+</td>
+
+<td width="20%" valign="top">
+    <font color="#F5C542" size="4"><b>Quick Links</b></font>
+    <p><a href="index.html">Home</a></p>
+    <p><a href="jobs.html">Find Jobs</a></p>
+    <p><a href="companies.html">Companies</a></p>
+</td>
+
+<td width="20%" valign="top">
+    <font color="#F5C542" size="4"><b>For Employers</b></font>
+    <p><a href="postjob.html">Post a Job</a></p>
+    <p><a href="login.html">Login</a></p>
+    <p><a href="contact.html">Contact</a></p>
+</td>
+
+<td width="25%" valign="top">
+    <font color="#F5C542" size="4"><b>Project Details</b></font>
+    <p>ITC Lab Project</p>
+    <p>Software Engineering</p>
+    <p>SZABIST Islamabad</p>
+</td>
+</tr>
+
+<tr>
+<td colspan="4" align="center">
+    <hr color="#40506A">
+    <font color="#B8C5D9" size="2">
+    © 2026 CareerConnect. All Rights Reserved.
+    <br><br>
+    Developed by Khizar ul Islam | Registration No: 2680203 | Section 1B
+    </font>
+</td>
+</tr>
+</table>
+
+</body>
+</html>
